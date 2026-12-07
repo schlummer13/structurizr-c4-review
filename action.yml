@@ -1,0 +1,32 @@
+name: Structurizr C4 Review
+description: "Review Structurizr DSL workspaces with 33 architecture rules: findings on the DSL line, C4 diffs in pull requests."
+author: Florian Fenzl
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  workspace:
+    description: Structurizr workspaces to review (globs, comma or newline separated).
+    default: "**/workspace.dsl"
+  fail-on:
+    description: "Fail the check at error, warning or info findings. none never fails."
+    default: none
+  pr-comment:
+    description: Comment architecture changes (diagram, score, new and resolved findings) on pull requests.
+    default: "true"
+  github-token:
+    description: Token for the pull request comment.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - uses: schlummer13/archscript-action@v1
+      with:
+        c4: ${{ inputs.workspace }}
+        c4-fail-on: ${{ inputs.fail-on }}
+        pr-comment: ${{ inputs.pr-comment }}
+        github-token: ${{ inputs.github-token }}
+        markdown: "__structurizr-c4-review-no-markdown__/*.md"
+        files: "__structurizr-c4-review-no-archs__/*.archs"
+        code-drift: "false"
+        commit: "false"
